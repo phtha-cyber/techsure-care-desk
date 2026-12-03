@@ -58,23 +58,58 @@
   .call-status { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); min-height:18px; }
   .call-status.live { color:#5E8C4A; }
   .call-status.err { color:var(--wine); }
-  .console { display:none; width:100%; }
-  .console.on { display:block; }
-  .keypad { display:grid; grid-template-columns:repeat(3,64px); gap:10px; justify-content:center; margin:4px auto 14px; }
-  .keypad button { height:52px; border:1px solid var(--line); background:var(--ivory); font:600 22px "Cormorant Garamond",Georgia,serif; color:var(--ink); cursor:pointer; transition:background .15s, border-color .15s; }
+  .room { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(36,32,27,.62); backdrop-filter:blur(3px); }
+  .room.on { display:flex; }
+  .room-panel { width:min(1040px,100%); height:min(720px,100%); display:grid; grid-template-columns:minmax(0,1fr) 300px; background:var(--card); border:1px solid var(--gold); box-shadow:0 40px 80px -30px rgba(0,0,0,.55); overflow:hidden; }
+  .chat { display:flex; flex-direction:column; min-height:0; background:var(--ivory); }
+  .chat-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--line); background:var(--card); }
+  .chat-head h3 { margin:0; font-size:24px; color:var(--wine); }
+  .legend { display:flex; gap:16px; font-size:13px; color:var(--ink-soft); }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; }
+  .legend .lb::before { background:var(--card); border:1px solid var(--gold); }
+  .legend .lu::before { background:var(--wine); }
+  .msgs { flex:1; overflow-y:auto; padding:22px 24px; display:flex; flex-direction:column; gap:14px; scroll-behavior:smooth; }
+  .empty { margin:auto; text-align:center; color:var(--ink-soft); font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:20px; }
+  .msg { display:flex; gap:10px; max-width:82%; align-items:flex-end; }
+  .msg .who { font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 4px; }
+  .msg .bubble { padding:11px 16px; font-size:16px; line-height:1.5; }
+  .msg.bot { align-self:flex-start; }
+  .msg.bot .who { color:var(--wine); }
+  .msg.bot .bubble { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--gold); color:var(--ink); }
+  .msg.bot .face { width:38px; height:45px; flex:none; }
+  .msg.user { align-self:flex-end; flex-direction:row-reverse; text-align:right; }
+  .msg.user .who { color:var(--gold); }
+  .msg.user .bubble { background:var(--wine); color:#fff; text-align:left; }
+  .msg.pending .bubble { opacity:.72; }
+  .side { display:flex; flex-direction:column; align-items:center; gap:14px; padding:22px 22px 20px; border-left:1px solid var(--line); background:var(--card); overflow-y:auto; }
+  .side-id { display:flex; align-items:center; gap:12px; align-self:stretch; padding-bottom:14px; border-bottom:1px dotted var(--line); }
+  .side-id svg { width:52px; height:62px; flex:none; }
+  .side-id b { display:block; font-family:"Cormorant Garamond",Georgia,serif; font-size:24px; color:var(--wine); line-height:1.1; }
+  .side-id span { font-size:13px; color:var(--ink-soft); }
+  .timer { font-variant-numeric:tabular-nums; }
+  .keypad-hint { font-size:13px; color:var(--ink-soft); margin:0; text-align:center; line-height:1.5; }
+  .typed { font:600 26px "Cormorant Garamond",Georgia,serif; letter-spacing:.18em; color:var(--wine); min-height:34px; text-align:center; }
+  .keypad { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-self:stretch; }
+  .keypad button { height:54px; border:1px solid var(--line); background:var(--ivory); font:600 24px "Cormorant Garamond",Georgia,serif; color:var(--ink); cursor:pointer; transition:background .15s, border-color .15s; }
   .keypad button:hover { border-color:var(--gold); background:var(--parchment); }
+  .keypad button:focus-visible { outline:2px solid var(--wine); outline-offset:2px; }
   .keypad button:active, .keypad button.hit { background:var(--gold-hi); border-color:var(--gold); }
-  .keypad-hint { font-size:12px; color:var(--ink-soft); margin:0 0 10px; }
-  .typed { font:600 20px "Cormorant Garamond",Georgia,serif; letter-spacing:.2em; color:var(--wine); min-height:28px; }
-  .call-actions { display:flex; gap:10px; justify-content:center; }
-  .ghost { background:transparent; color:var(--wine); border:1px solid var(--wine); padding:10px 22px; font:500 13px "Jost",sans-serif; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+  .call-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-self:stretch; margin-top:auto; }
+  .ghost { min-height:46px; background:transparent; color:var(--wine); border:1px solid var(--wine); font:500 13px "Jost",sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
   .ghost:hover { background:var(--parchment); }
-  .end { background:var(--wine); color:var(--ivory); border:1px solid var(--wine-deep); }
+  .ghost[aria-pressed="true"] { background:var(--parchment); }
+  .end { background:var(--wine); color:var(--ivory); border-color:var(--wine-deep); }
   .end:hover { background:var(--wine-deep); }
-  .transcript { margin:16px 0 0; max-height:170px; overflow-y:auto; text-align:left; font-size:14px; border-top:1px dotted var(--line); padding-top:10px; }
-  .transcript p { margin:6px 0; }
-  .transcript .bot b { color:var(--wine); }
-  .transcript .user b { color:var(--gold); }
+  @media (max-width: 760px) {
+    .room { padding:0; }
+    .room-panel { height:100%; grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; border:0; }
+    .chat-head { padding:12px 16px; } .legend { display:none; }
+    .msgs { padding:16px; } .msg { max-width:92%; }
+    .side { border-left:0; border-top:1px solid var(--line); padding:12px 16px 16px; gap:10px; }
+    .side-id, .keypad-hint { display:none; }
+    .keypad button { height:42px; font-size:20px; }
+    .typed { min-height:26px; font-size:22px; }
+  }
   .start { background:var(--wine); color:var(--ivory); border:1px solid var(--wine-deep); outline:1px solid var(--gold); outline-offset:3px; padding:15px 40px; font:500 15px "Jost",sans-serif; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }
   .start:hover { background:var(--wine-deep); }
   .prepare { margin-top:24px; text-align:left; font-size:14px; }
@@ -279,21 +314,6 @@
       <div id="click-to-call">
         <button class="start" id="callBtn" type="button">Begin a call</button>
         <div class="call-status" id="callStatus" aria-live="polite"></div>
-        <div class="console" id="console">
-          <p class="keypad-hint">Keypad · Bàn phím: press <b>1</b> English, <b>2</b> Tiếng Việt, then numbers and <b>#</b></p>
-          <div class="typed" id="typed" aria-live="polite"></div>
-          <div class="keypad" id="keypad">
-            <button type="button">1</button><button type="button">2</button><button type="button">3</button>
-            <button type="button">4</button><button type="button">5</button><button type="button">6</button>
-            <button type="button">7</button><button type="button">8</button><button type="button">9</button>
-            <button type="button">*</button><button type="button">0</button><button type="button">#</button>
-          </div>
-          <div class="call-actions">
-            <button class="ghost" id="muteBtn" type="button">Mute</button>
-            <button class="ghost end" id="endBtn" type="button">End call</button>
-          </div>
-          <div class="transcript" id="transcript" aria-live="polite"></div>
-        </div>
       </div>
 
       <div class="prepare">
@@ -412,42 +432,115 @@
   </div>
 </footer>
 
+<div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+  <div class="room-panel">
+    <div class="chat">
+      <div class="chat-head">
+        <h3 id="roomTitle">Conversation</h3>
+        <div class="legend"><span class="lb">Latimer</span><span class="lu">You</span></div>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite">
+        <p class="empty" id="empty">Latimer will greet you in a moment…</p>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="side-id">
+        <svg aria-hidden="true"><use href="#lat-bright"/></svg>
+        <div><b>Latimer</b><span id="roomStatus">Connecting…</span> · <span class="timer" id="timer">00:00</span></div>
+      </div>
+      <p class="keypad-hint">Press <b>1</b> English · <b>2</b> Tiếng Việt<br>Then key in numbers and finish with <b>#</b></p>
+      <div class="typed" id="typed" aria-live="polite"></div>
+      <div class="keypad" id="keypad">
+        <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+        <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+        <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+        <button type="button">*</button><button type="button">0</button><button type="button">#</button>
+      </div>
+      <div class="call-actions">
+        <button class="ghost" id="muteBtn" type="button" aria-pressed="false">Mute</button>
+        <button class="ghost end" id="endBtn" type="button">End call</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@cognigy/click-to-call-sdk@0.4.0/dist/webRTCSDK.js"></script>
 <script>
 (() => {
   const ENDPOINT_URL = "https://cognigy-endpoint-jp1.nicecxone.com/d761d3cf2eac0199405f611391754ae64e305d9fc9eba6f64f09273089d4484c";
   const $ = (id) => document.getElementById(id);
-  const callBtn = $("callBtn"), statusEl = $("callStatus"), consoleEl = $("console");
-  const typedEl = $("typed"), transcriptEl = $("transcript"), muteBtn = $("muteBtn"), endBtn = $("endBtn");
-  let client = null, inCall = false, muted = false;
+  const callBtn = $("callBtn"), statusEl = $("callStatus"), room = $("room"), roomStatus = $("roomStatus");
+  const msgs = $("msgs"), emptyEl = $("empty"), typedEl = $("typed"), timerEl = $("timer");
+  const muteBtn = $("muteBtn"), endBtn = $("endBtn");
+  let client = null, inCall = false, muted = false, tick = null, startedAt = 0;
   const bubbles = {};
 
   const setStatus = (text, cls) => { statusEl.textContent = text; statusEl.className = "call-status" + (cls ? " " + cls : ""); };
 
-  const addLine = (who, text, id) => {
-    if (!text) return;
-    let p = id && bubbles[id];
-    if (!p) {
-      p = document.createElement("p");
-      p.className = who === "bot" ? "bot" : "user";
-      transcriptEl.appendChild(p);
-      if (id) bubbles[id] = p;
-    }
-    p.innerHTML = "";
-    const b = document.createElement("b");
-    b.textContent = who === "bot" ? "Latimer: " : "You: ";
-    p.appendChild(b);
-    p.appendChild(document.createTextNode(text));
-    transcriptEl.scrollTop = transcriptEl.scrollHeight;
+  const startTimer = () => {
+    startedAt = Date.now();
+    clearInterval(tick);
+    tick = setInterval(() => {
+      const s = Math.floor((Date.now() - startedAt) / 1000);
+      timerEl.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }, 1000);
   };
 
-  const resetUi = () => {
+  const addLine = (who, text, id, final) => {
+    if (!text) return;
+    if (emptyEl) emptyEl.style.display = "none";
+    const isBot = who === "bot";
+    let row = id && bubbles[id];
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "msg " + (isBot ? "bot" : "user");
+      if (isBot) {
+        const ns = "http://www.w3.org/2000/svg";
+        const face = document.createElementNS(ns, "svg");
+        face.setAttribute("class", "face");
+        face.setAttribute("aria-hidden", "true");
+        const use = document.createElementNS(ns, "use");
+        use.setAttribute("href", "#lat-bright");
+        face.appendChild(use);
+        row.appendChild(face);
+      }
+      const col = document.createElement("div");
+      const who_ = document.createElement("p");
+      who_.className = "who";
+      who_.textContent = isBot ? "Latimer" : "You";
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      col.appendChild(who_);
+      col.appendChild(bubble);
+      row.appendChild(col);
+      msgs.appendChild(row);
+      if (id) bubbles[id] = row;
+    }
+    row.querySelector(".bubble").textContent = text;
+    row.classList.toggle("pending", final === false);
+    msgs.scrollTop = msgs.scrollHeight;
+  };
+
+  const openRoom = () => {
+    msgs.querySelectorAll(".msg").forEach((m) => m.remove());
+    Object.keys(bubbles).forEach((k) => delete bubbles[k]);
+    if (emptyEl) emptyEl.style.display = "";
+    typedEl.textContent = "";
+    timerEl.textContent = "00:00";
+    roomStatus.textContent = "Connecting…";
+    room.classList.add("on");
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeRoom = (message, cls) => {
     inCall = false; muted = false;
-    consoleEl.classList.remove("on");
-    callBtn.style.display = "";
+    clearInterval(tick);
+    room.classList.remove("on");
+    document.body.style.overflow = "";
     callBtn.disabled = false;
     muteBtn.textContent = "Mute";
-    typedEl.textContent = "";
+    muteBtn.setAttribute("aria-pressed", "false");
+    if (message) setStatus(message, cls);
   };
 
   const press = async (key) => {
@@ -457,46 +550,46 @@
       typedEl.textContent = key === "#" ? "" : (typedEl.textContent + key).slice(-12);
       const btn = [...document.querySelectorAll("#keypad button")].find((x) => x.textContent === key);
       if (btn) { btn.classList.add("hit"); setTimeout(() => btn.classList.remove("hit"), 160); }
-    } catch (e) { setStatus("Keypad not available on this call", "err"); }
+    } catch (e) { roomStatus.textContent = "Keypad unavailable"; }
   };
 
   document.querySelectorAll("#keypad button").forEach((btn) => btn.addEventListener("click", () => press(btn.textContent)));
-  document.addEventListener("keydown", (e) => { if (inCall && /^[0-9*#]$/.test(e.key)) press(e.key); });
+  document.addEventListener("keydown", (e) => {
+    if (!inCall) return;
+    if (/^[0-9*#]$/.test(e.key)) press(e.key);
+    if (e.key === "Escape") endBtn.click();
+  });
 
   callBtn.addEventListener("click", async () => {
     if (!window.WebRTCSDK) { setStatus("Calling is unavailable, please refresh the page", "err"); return; }
     const support = window.WebRTCSDK.checkWebRTCSupport();
     if (!support.supported) { setStatus("This browser cannot place calls", "err"); return; }
     callBtn.disabled = true;
-    transcriptEl.innerHTML = "";
-    Object.keys(bubbles).forEach((k) => delete bubbles[k]);
-    setStatus("Connecting you to Latimer…");
+    setStatus("");
+    openRoom();
     try {
       if (client) { try { await client.destroy(); } catch (e) {} }
       client = await window.WebRTCSDK.createWebRTCClient({ endpointUrl: ENDPOINT_URL, realtimeTranscription: true, callClient: "techsure-care-desk" });
-      client.on("ringing", () => setStatus("Ringing…"));
-      client.on("answered", () => {
-        inCall = true;
-        callBtn.style.display = "none";
-        consoleEl.classList.add("on");
-        setStatus("On the line with Latimer", "live");
-      });
-      client.on("muted", () => { muted = true; muteBtn.textContent = "Unmute"; });
-      client.on("unmuted", () => { muted = false; muteBtn.textContent = "Mute"; });
-      client.on("transcriptionUpdate", (u) => addLine(u.originator, u.text, u.id));
+      client.on("ringing", () => { roomStatus.textContent = "Ringing…"; });
+      client.on("answered", () => { inCall = true; roomStatus.textContent = "On the line"; startTimer(); });
+      client.on("muted", () => { muted = true; muteBtn.textContent = "Unmute"; muteBtn.setAttribute("aria-pressed", "true"); });
+      client.on("unmuted", () => { muted = false; muteBtn.textContent = "Mute"; muteBtn.setAttribute("aria-pressed", "false"); });
+      client.on("transcriptionUpdate", (u) => addLine(u.originator, u.text, u.id, u.final));
       client.on("transcription", (t) => (t.messages || []).forEach((m) => addLine(t.originator, m.text)));
-      client.on("ended", () => { resetUi(); setStatus("Call ended. Thank you for calling TechSure."); });
-      client.on("failed", (s, info) => { resetUi(); setStatus("The call could not be connected" + (info && info.cause ? " (" + info.cause + ")" : ""), "err"); });
-      client.on("error", (err) => setStatus(err && err.message ? err.message : "Something went wrong", "err"));
+      client.on("ended", () => closeRoom("Call ended. Thank you for calling TechSure."));
+      client.on("failed", (s, info) => closeRoom("The call could not be connected" + (info && info.cause ? " (" + info.cause + ")" : ""), "err"));
+      client.on("error", (err) => { roomStatus.textContent = err && err.message ? err.message : "Something went wrong"; });
       await client.connectAndCall();
     } catch (e) {
-      resetUi();
-      setStatus(e && e.name === "NotAllowedError" ? "Please allow microphone access to call Latimer" : "The call could not be connected", "err");
+      closeRoom(e && e.name === "NotAllowedError" ? "Please allow microphone access to call Latimer" : "The call could not be connected", "err");
     }
   });
 
   muteBtn.addEventListener("click", async () => { if (!client) return; try { muted ? await client.unmute() : await client.mute(); } catch (e) {} });
-  endBtn.addEventListener("click", async () => { if (!client) return; try { await client.endCall(); } catch (e) {} resetUi(); setStatus("Call ended. Thank you for calling TechSure."); });
+  endBtn.addEventListener("click", async () => {
+    if (client) { try { await client.endCall(); } catch (e) {} }
+    closeRoom("Call ended. Thank you for calling TechSure.");
+  });
   window.addEventListener("beforeunload", () => { if (client) client.destroy().catch(() => {}); });
 })();
 </script>
