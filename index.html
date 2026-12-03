@@ -566,8 +566,11 @@
     const digits = entry;
     resetEntry();
     try {
-      await client.sendDTMF(digits + "#", { duration: 160, interToneGap: 320 });
       addLine("user", digits, "dtmf-" + Date.now(), true, true);
+      for (const d of digits) {
+        await client.sendDTMF(d);
+        await new Promise((r) => setTimeout(r, 350));
+      }
     } catch (e) { roomStatus.textContent = T("noKeys"); }
   };
   const press = (key) => {
