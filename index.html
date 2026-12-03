@@ -714,7 +714,7 @@
       queue = queue.catch(() => {}).then(async () => {
         for (const d of digits) {
           if (!inCall || !client) return;
-          await client.sendDTMF(d);
+          await client.sendDTMF(d, { transportType: "RFC2833", duration: 120, interToneGap: 80 });
           await new Promise((r) => setTimeout(r, 350));
         }
         await new Promise((r) => setTimeout(r, 2500));
