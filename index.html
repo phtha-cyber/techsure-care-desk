@@ -101,6 +101,10 @@
   .entry-btn { min-width:46px; padding:0 10px; border:1px solid var(--line); background:var(--ivory); color:var(--wine); font:500 13px "Jost",sans-serif; cursor:pointer; }
   .entry-btn:hover { border-color:var(--gold); background:var(--parchment); }
   .entry-btn:disabled { opacity:.4; cursor:default; }
+  .keypad .kp-fn { font:500 22px "Jost",sans-serif; color:var(--wine); }
+  .keypad .kp-send { background:var(--wine); border-color:var(--wine); color:#fff; font:500 14px "Jost",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+  .keypad .kp-send:hover { background:#561a26; border-color:#561a26; }
+  .keypad button:disabled { opacity:.4; cursor:default; }
   .entry-note { margin:-4px 0 0; min-height:16px; font-size:12px; color:var(--ink-soft); text-align:center; align-self:stretch; }
   .msg.user.keyed .bubble { font-variant-numeric:lining-nums; letter-spacing:.12em; }
   .keypad { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-self:stretch; }
@@ -339,6 +343,70 @@
   </div>
 </div>
 
+<section class="salon" id="promises">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"><i></i></div>
+      <span class="label" data-i18n="pLabel">The TechSure promises</span>
+      <h2 data-i18n="pH2">Two courtesies you will find nowhere else.</h2>
+    </div>
+    <div class="promise">
+      <div>
+        <span class="label" data-i18n="p1Label">Extended to every customer</span>
+        <h3>Fix-First</h3>
+        <p data-i18n="p1"></p>
+      </div>
+      <div>
+        <span class="label" data-i18n="p2Label">Reserved for Care+ members</span>
+        <h3>Swap First</h3>
+        <p data-i18n="p2"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"><i></i></div>
+      <span class="label" data-i18n="jLabel">The life of a claim</span>
+      <h2 data-i18n="jH2">Four stages, one steady needle.</h2>
+      <p data-i18n="jP">Ask Latimer at any time where yours stands.</p>
+    </div>
+    <div class="stages">
+      <div><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#stage-dial" x="-60" y="-60" width="120" height="120"/><text x="0" y="14" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="700" fill="#6B1E2B">I</text></svg><h3 data-i18n="s1h"></h3><span class="when" data-i18n="s1w"></span><p data-i18n="s1p"></p></div>
+      <div><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#stage-dial" x="-60" y="-60" width="120" height="120"/><text x="0" y="14" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="700" fill="#6B1E2B">II</text></svg><h3 data-i18n="s2h"></h3><span class="when" data-i18n="s2w"></span><p data-i18n="s2p"></p></div>
+      <div><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#stage-dial" x="-60" y="-60" width="120" height="120"/><text x="0" y="14" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="700" fill="#6B1E2B">III</text></svg><h3 data-i18n="s3h"></h3><span class="when" data-i18n="s3w"></span><p data-i18n="s3p"></p></div>
+      <div><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#stage-dial" x="-60" y="-60" width="120" height="120"/><text x="0" y="14" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="700" fill="#6B1E2B">IV</text></svg><h3 data-i18n="s4h"></h3><span class="when" data-i18n="s4w"></span><p data-i18n="s4p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--parchment)">
+  <div class="wrap faq">
+    <div>
+      <div class="head">
+        <span class="label" data-i18n="fLabel">Enquiries</span>
+        <h2 data-i18n="fH2">Questions our guests ask Latimer</h2>
+        <p data-i18n="fP"></p>
+      </div>
+      <div class="hours">
+        <h3 data-i18n="hH">Hours of service</h3>
+        <div><span data-i18n="hr1"></span><b data-i18n="hr1b"></b></div>
+        <div><span data-i18n="hr2"></span><b>8 am – 8 pm ET</b></div>
+        <div><span data-i18n="hr3"></span><b>9 am – 5 pm ET</b></div>
+      </div>
+    </div>
+    <div>
+      <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+      <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+      <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+      <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+      <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div data-i18n="foot">© 2026 TechSure Inc. · A fictional company created for a NiCE Cognigy capstone project</div>
@@ -364,15 +432,14 @@
       <p class="keypad-hint" data-i18n="hint"></p>
       <div class="entry">
         <div class="typed" id="typed" aria-live="polite"></div>
-        <button type="button" class="entry-btn" id="backBtn" data-i18n-aria="backAria" aria-label="Delete last digit">⌫</button>
         <button type="button" class="entry-btn" id="clearBtn" data-i18n="clear">Clear</button>
       </div>
       <p class="entry-note" id="entryNote"></p>
       <div class="keypad" id="keypad">
-        <button type="button">1</button><button type="button">2</button><button type="button">3</button>
-        <button type="button">4</button><button type="button">5</button><button type="button">6</button>
-        <button type="button">7</button><button type="button">8</button><button type="button">9</button>
-        <button type="button">*</button><button type="button">0</button><button type="button">#</button>
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+        <button type="button" class="kp-fn" id="backBtn" data-i18n-aria="backAria" aria-label="Delete last digit">⌫</button><button type="button" data-key="0">0</button><button type="button" class="kp-send" id="sendBtn" data-i18n="send">Send</button>
       </div>
       <div class="call-actions">
         <button class="ghost" id="muteBtn" type="button" aria-pressed="false" data-i18n="mute">Mute</button>
@@ -401,19 +468,58 @@
       lead: "Latimer, our voice concierge, will open, track, update or cancel your return claim at any hour of the day.",
       s1: "<b>Begin a call</b> and allow your microphone.",
       s2: "When Latimer asks, press <b>1</b> or say \"English\" for English, or press <b>2</b> or say \"VietNam\" for Vietnamese.",
-      s3: "Talk with Latimer as you would with a person. When he asks for a number, say it or key it in on the keypad, pressing <b>#</b> to send right away.",
+      s3: "Talk with Latimer as you would with a person. When he asks for a number, say it, or key it in on the keypad and press <b>Send</b>.",
       cardLabel: "At your service", sub: "Your TechSure concierge", avail: "Available now", call: "Begin a call",
       foot: "© 2026 TechSure Inc. · A fictional company created for a NiCE Cognigy capstone project",
       conv: "Conversation", you: "You", empty: "Latimer will greet you in a moment…",
-      hint: "Press <b>1</b> English · <b>2</b> Vietnamese<br>For numbers, say them or use the keypad<br>Press <b>#</b> to send right away",
+      hint: "Press <b>1</b> English · <b>2</b> Vietnamese<br>For numbers, say them or key them in<br>then press <b>Send</b>",
       mute: "Mute", unmute: "Unmute", end: "End call",
       connecting: "Connecting…", ringing: "Ringing…", online: "On the line",
       ended: "Call ended. Thank you for calling TechSure.", failed: "The call could not be connected",
       mic: "Please allow microphone access to call Latimer", noSdk: "Calling is unavailable, please refresh the page",
       noRtc: "This browser cannot place calls", noKeys: "Keypad unavailable", oops: "Something went wrong",
       moodSad: "Let us try that once more", moodHand: "Bringing in a colleague",
+      pLabel: "The TechSure promises",
+      pH2: "Two courtesies you will find nowhere else.",
+      p1Label: "Extended to every customer",
+      p1: "Before a claim is opened, Latimer offers a two-minute remedy for common troubles such as Bluetooth pairing, charging or a frozen screen. Resolved, and no return is needed. If not, your claim is opened at once.",
+      p2Label: "Reserved for Care+ members",
+      p2: "Should your product prove faulty, your replacement is dispatched within one business day, before the original is returned. Simply send the faulty item back within fourteen days.",
+      jLabel: "The life of a claim",
+      jH2: "Four stages, one steady needle.",
+      jP: "Ask Latimer at any time where yours stands.",
+      s1h: "Claim opened",
+      s1w: "On the call",
+      s1p: "Your claim number is read to you at once.",
+      s2h: "Awaiting Return",
+      s2w: "Within 14 days",
+      s2p: "Send the item back and share your tracking number.",
+      s3h: "Under Review",
+      s3w: "3 to 5 business days",
+      s3p: "Our technicians inspect it with care.",
+      s4h: "Approved",
+      s4w: "5 to 7 business days",
+      s4p: "Your refund arrives, or a replacement within two days.",
+      fLabel: "Enquiries",
+      fH2: "Questions our guests ask Latimer",
+      fP: "Latimer can answer each of these, and a great many more, on the call.",
+      hH: "Hours of service",
+      hr1: "Latimer, voice concierge",
+      hr1b: "Day and night",
+      hr2: "Care team, Monday to Friday",
+      hr3: "Care team, Saturday",
+      q1: "May I cancel my claim?",
+      a1: "Certainly, while it is Awaiting Return or Under Review. Once Approved, your refund or replacement is already on its way and the claim can no longer be cancelled.",
+      q2: "Who bears the cost of return shipping?",
+      a2: "We do, for any damaged or faulty item. For change-of-mind returns, a 7.95 USD shipping fee is deducted from your refund.",
+      q3: "I gave the wrong details. May I amend them?",
+      a3: "Of course. Call Latimer with your claim number to add a note, a tracking number, or a new email or telephone number.",
+      q4: "Where do I find my order number?",
+      a4: "On your order confirmation email and packing slip. Latimer only needs its six digits.",
+      q5: "May I speak with a person?",
+      a5: "At any moment. Simply ask Latimer, and you will be transferred to our care team.",
       clear: "Clear", backAria: "Delete last digit", entryPh: "Digits appear here",
-      entryNote: "Sends in 3 seconds, or press # now", keyed: "Keyed in"
+      entryNote: "Press Send when you are done", send: "Send", keyed: "Keyed in"
     },
     vi: {
       title: "TechSure Care Desk · Latimer luôn sẵn lòng phục vụ",
@@ -423,19 +529,58 @@
       lead: "Latimer, trợ lý giọng nói của TechSure, sẵn sàng giúp quý khách tạo, kiểm tra, cập nhật hoặc hủy yêu cầu bảo hành vào bất cứ giờ nào.",
       s1: "<b>Bắt đầu cuộc gọi</b> và cho phép trình duyệt dùng micro.",
       s2: "Khi Latimer hỏi, bấm phím <b>1</b> hoặc nói \"English\" để dùng tiếng Anh, bấm phím <b>2</b> hoặc nói \"VietNam\" để dùng tiếng Việt.",
-      s3: "Trò chuyện với Latimer tự nhiên như với nhân viên tư vấn. Khi được hỏi mã số, quý khách có thể đọc hoặc bấm trên bàn phím, bấm <b>#</b> để gửi ngay.",
+      s3: "Trò chuyện với Latimer tự nhiên như với nhân viên tư vấn. Khi được hỏi mã số, quý khách có thể đọc, hoặc bấm trên bàn phím rồi bấm <b>Gửi</b>.",
       cardLabel: "Luôn sẵn lòng phục vụ", sub: "Trợ lý bảo hành của TechSure", avail: "Đang trực tuyến", call: "Bắt đầu cuộc gọi",
       foot: "© 2026 TechSure Inc. · Công ty giả lập dành cho bài capstone NiCE Cognigy",
       conv: "Cuộc trò chuyện", you: "Quý khách", empty: "Latimer sẽ chào quý khách trong giây lát…",
-      hint: "Bấm <b>1</b> tiếng Anh · <b>2</b> tiếng Việt<br>Khi cần nhập mã số, có thể đọc hoặc bấm phím<br>Bấm <b>#</b> để gửi ngay",
+      hint: "Bấm <b>1</b> tiếng Anh · <b>2</b> tiếng Việt<br>Khi cần nhập mã số, có thể đọc,<br>hoặc bấm phím rồi bấm <b>Gửi</b>",
       mute: "Tắt micro", unmute: "Bật micro", end: "Kết thúc",
       connecting: "Đang kết nối…", ringing: "Đang đổ chuông…", online: "Đang gọi",
       ended: "Cuộc gọi đã kết thúc. Cảm ơn quý khách đã gọi TechSure.", failed: "Không thể kết nối cuộc gọi",
       mic: "Xin quý khách cho phép dùng micro để gọi Latimer", noSdk: "Chưa gọi được, xin quý khách tải lại trang",
       noRtc: "Trình duyệt này không hỗ trợ cuộc gọi", noKeys: "Bàn phím tạm thời không dùng được", oops: "Đã có lỗi xảy ra",
       moodSad: "Xin quý khách thử lại ạ", moodHand: "Đang chuyển đến đồng nghiệp",
+      pLabel: "Cam kết của TechSure",
+      pH2: "Hai đặc quyền chỉ có tại TechSure.",
+      p1Label: "Dành cho mọi khách hàng",
+      p1: "Trước khi tạo yêu cầu bảo hành, Latimer gợi ý cách khắc phục nhanh trong hai phút cho các lỗi thường gặp như kết nối Bluetooth, sạc pin hay màn hình bị đơ. Khắc phục được thì không cần gửi trả. Nếu không, yêu cầu được tạo ngay.",
+      p2Label: "Dành riêng cho hội viên Care+",
+      p2: "Nếu sản phẩm bị lỗi, sản phẩm thay thế được gửi đi trong một ngày làm việc, trước khi quý khách gửi trả hàng cũ. Quý khách chỉ cần gửi lại sản phẩm lỗi trong vòng mười bốn ngày.",
+      jLabel: "Hành trình của một yêu cầu bảo hành",
+      jH2: "Bốn giai đoạn, luôn rõ ràng.",
+      jP: "Quý khách có thể hỏi Latimer về tình trạng yêu cầu bất cứ lúc nào.",
+      s1h: "Tạo yêu cầu",
+      s1w: "Ngay trong cuộc gọi",
+      s1p: "Mã yêu cầu bảo hành được đọc cho quý khách ngay.",
+      s2h: "Chờ gửi trả",
+      s2w: "Trong vòng 14 ngày",
+      s2p: "Gửi trả sản phẩm và cung cấp mã vận đơn.",
+      s3h: "Đang kiểm tra",
+      s3w: "3 đến 5 ngày làm việc",
+      s3p: "Kỹ thuật viên kiểm tra sản phẩm cẩn thận.",
+      s4h: "Đã duyệt",
+      s4w: "5 đến 7 ngày làm việc",
+      s4p: "Quý khách nhận tiền hoàn, hoặc sản phẩm thay thế trong hai ngày.",
+      fLabel: "Hỏi đáp",
+      fH2: "Những câu khách hàng thường hỏi Latimer",
+      fP: "Latimer trả lời được tất cả những câu này, và nhiều câu khác nữa, ngay trong cuộc gọi.",
+      hH: "Giờ phục vụ",
+      hr1: "Latimer, trợ lý giọng nói",
+      hr1b: "Cả ngày lẫn đêm",
+      hr2: "Đội chăm sóc, thứ Hai đến thứ Sáu",
+      hr3: "Đội chăm sóc, thứ Bảy",
+      q1: "Tôi có thể hủy yêu cầu bảo hành không?",
+      a1: "Được, khi yêu cầu đang ở trạng thái Chờ gửi trả hoặc Đang kiểm tra. Khi đã được duyệt, tiền hoàn hoặc sản phẩm thay thế đã trên đường đến, nên không thể hủy nữa.",
+      q2: "Ai trả phí gửi trả hàng?",
+      a2: "TechSure trả phí cho sản phẩm bị hỏng hoặc lỗi. Với trường hợp đổi ý, phí vận chuyển 7,95 USD sẽ được trừ vào tiền hoàn.",
+      q3: "Tôi cung cấp sai thông tin, có sửa được không?",
+      a3: "Được. Quý khách gọi Latimer và đọc mã yêu cầu bảo hành để thêm ghi chú, mã vận đơn, hoặc cập nhật email, số điện thoại mới.",
+      q4: "Tôi tìm mã đơn hàng ở đâu?",
+      a4: "Trong email xác nhận đơn hàng và trên phiếu đóng gói. Latimer chỉ cần sáu chữ số của mã.",
+      q5: "Tôi có thể nói chuyện với nhân viên không?",
+      a5: "Bất cứ lúc nào. Quý khách chỉ cần nói với Latimer, cuộc gọi sẽ được chuyển đến đội chăm sóc khách hàng.",
       clear: "Xóa", backAria: "Xóa số cuối", entryPh: "Số bạn bấm",
-      entryNote: "Tự gửi sau 3 giây, hoặc bấm # để gửi ngay", keyed: "Bấm phím"
+      entryNote: "Bấm Gửi khi nhập xong", send: "Gửi", keyed: "Bấm phím"
     }
   };
   let lang = "en";
@@ -459,7 +604,7 @@
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
   const sideId = document.querySelector(".side-id"), sideFace = $("sideFace"), moodNote = $("moodNote");
   const SAD = /sorry|apolog|forgive|afraid|pardon|didn't quite|don't match|not responding|xin lỗi|rất tiếc|chưa khớp|chưa nghe|thành thật|chưa phản hồi/i;
-  const HAND = /colleague|connect you|đồng nghiệp|chuyển quý khách/i;
+  const HAND = /colleague|connect you|transfer you|care team|human agent|đồng nghiệp|chuyển quý khách|chuyển máy|chuyển cuộc gọi|nhân viên hỗ trợ|đội chăm sóc/i;
   const moodOf = (text) => HAND.test(text) ? "service" : SAD.test(text) ? "empathetic" : "bright";
   const NOTES = { bright: "", empathetic: "moodSad", service: "moodHand" };
   let lastMood = "bright";
@@ -548,48 +693,51 @@
     if (message) setStatus(message, cls);
   };
 
-  let entry = "", idle = null;
-  const entryNote = $("entryNote"), backBtn = $("backBtn"), clearBtn = $("clearBtn");
+  let entry = "", queue = Promise.resolve();
+  const entryNote = $("entryNote"), backBtn = $("backBtn"), clearBtn = $("clearBtn"), sendBtn = $("sendBtn");
   const showEntry = () => {
     typedEl.textContent = entry;
     entryNote.textContent = entry ? T("entryNote") : "";
-    backBtn.disabled = clearBtn.disabled = !entry;
+    backBtn.disabled = clearBtn.disabled = sendBtn.disabled = !entry;
   };
-  const resetEntry = () => { clearTimeout(idle); entry = ""; showEntry(); };
+  const resetEntry = () => { entry = ""; showEntry(); };
   const flash = (key) => {
-    const btn = [...document.querySelectorAll("#keypad button")].find((x) => x.textContent === key);
+    const btn = document.querySelector('#keypad button[data-key="' + key + '"]');
     if (btn) { btn.classList.add("hit"); setTimeout(() => btn.classList.remove("hit"), 160); }
   };
   const flush = async () => {
-    clearTimeout(idle);
     if (!entry || !inCall || !client) return;
     const digits = entry;
     resetEntry();
     try {
       addLine("user", digits, "dtmf-" + Date.now(), true, true);
-      for (const d of digits) {
-        await client.sendDTMF(d);
-        await new Promise((r) => setTimeout(r, 350));
-      }
+      queue = queue.catch(() => {}).then(async () => {
+        for (const d of digits) {
+          if (!inCall || !client) return;
+          await client.sendDTMF(d);
+          await new Promise((r) => setTimeout(r, 350));
+        }
+        await new Promise((r) => setTimeout(r, 2500));
+      });
+      await queue;
     } catch (e) { roomStatus.textContent = T("noKeys"); }
   };
   const press = (key) => {
     if (!inCall || !client) return;
     flash(key);
-    if (key === "#") { flush(); return; }
     if (entry.length >= 12) return;
     entry += key;
     showEntry();
-    clearTimeout(idle);
-    idle = setTimeout(flush, 3000);
   };
-  backBtn.addEventListener("click", () => { entry = entry.slice(0, -1); showEntry(); clearTimeout(idle); if (entry) idle = setTimeout(flush, 3000); });
+  backBtn.addEventListener("click", () => { entry = entry.slice(0, -1); showEntry(); });
+  sendBtn.addEventListener("click", flush);
   clearBtn.addEventListener("click", resetEntry);
 
-  document.querySelectorAll("#keypad button").forEach((btn) => btn.addEventListener("click", () => press(btn.textContent)));
+  document.querySelectorAll("#keypad button[data-key]").forEach((btn) => btn.addEventListener("click", () => press(btn.dataset.key)));
   document.addEventListener("keydown", (e) => {
     if (!inCall) return;
-    if (/^[0-9*#]$/.test(e.key)) press(e.key);
+    if (/^[0-9]$/.test(e.key)) press(e.key);
+    if (e.key === "#") { e.preventDefault(); flush(); }
     if (e.key === "Backspace" && entry) { e.preventDefault(); backBtn.click(); }
     if (e.key === "Enter" && entry) { e.preventDefault(); flush(); }
     if (e.key === "Escape") endBtn.click();
