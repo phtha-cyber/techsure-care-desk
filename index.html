@@ -76,14 +76,21 @@
   .msg.bot { align-self:flex-start; }
   .msg.bot .who { color:var(--wine); }
   .msg.bot .bubble { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--gold); color:var(--ink); }
-  .msg.bot .face { width:38px; height:45px; flex:none; }
+  .msg.bot .face { width:44px; height:52px; flex:none; }
   .msg.user { align-self:flex-end; flex-direction:row-reverse; text-align:right; }
   .msg.user .who { color:var(--gold); }
   .msg.user .bubble { background:var(--wine); color:#fff; text-align:left; }
   .msg.pending .bubble { opacity:.72; }
+  .msg.bot.empathetic .bubble { background:#FBF1EC; border-left-color:#B5654F; }
+  .msg.bot.service .bubble { border-left-color:var(--wine); }
+  .msg.bot .face, .side-id svg { transform-origin:50% 90%; }
+  .msg.bot.empathetic .face, .side-id.react svg { animation:sway .7s ease-in-out; }
+  @keyframes sway { 0%,100% { transform:rotate(0); } 30% { transform:rotate(-7deg); } 65% { transform:rotate(4deg); } }
+  .mood-note { display:block; font-size:12px; color:#B5654F; min-height:16px; }
+  @media (prefers-reduced-motion: reduce) { .msg.bot .face, .side-id svg { animation:none !important; } }
   .side { display:flex; flex-direction:column; align-items:center; gap:14px; padding:22px 22px 20px; border-left:1px solid var(--line); background:var(--card); overflow-y:auto; }
   .side-id { display:flex; align-items:center; gap:12px; align-self:stretch; padding-bottom:14px; border-bottom:1px dotted var(--line); }
-  .side-id svg { width:52px; height:62px; flex:none; }
+  .side-id svg { width:76px; height:90px; flex:none; }
   .side-id b { display:block; font-family:"Cormorant Garamond",Georgia,serif; font-size:24px; color:var(--wine); line-height:1.1; }
   .side-id span { font-size:13px; color:var(--ink-soft); }
   .timer { font-variant-numeric:tabular-nums; }
@@ -168,6 +175,18 @@
     .stages { grid-template-columns:1fr 1fr; row-gap:36px; }
     h1 { font-size:44px; } .bar nav { display:none; }
   }
+  .steps { list-style:none; counter-reset:st; padding:0; margin:28px 0 0; display:grid; gap:14px; max-width:460px; }
+  .steps li { counter-increment:st; display:grid; grid-template-columns:28px 1fr; gap:14px; align-items:center; color:var(--ink-soft); font-size:16px; line-height:1.5; }
+  .steps li::before { content:counter(st); flex:none; width:28px; height:28px; border:1px solid var(--gold); border-radius:50%; display:grid; place-items:center; font-size:14px; color:var(--wine); font-variant-numeric:lining-nums; }
+  .steps b { color:var(--ink); font-variant-numeric:lining-nums; }
+  @media (max-width:760px) { .hero .invite { order:-1; } }
+  .lang { display:flex; border:1px solid var(--line); background:var(--card); }
+  .lang button { font:inherit; font-size:13px; letter-spacing:.04em; padding:8px 14px; border:0; background:transparent; color:var(--ink-soft); cursor:pointer; }
+  .lang button + button { border-left:1px solid var(--line); }
+  .lang button[aria-pressed="true"] { background:var(--wine); color:#fff; }
+  .lang button { white-space:nowrap; }
+  @media (max-width:760px) { .lang button { padding:7px 10px; font-size:12px; } .start { letter-spacing:.12em; white-space:nowrap; padding-left:22px; padding-right:22px; } }
+  .lang button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -278,157 +297,44 @@
   </defs>
 </svg>
 
-<div class="topline">Complimentary return shipping on faulty items · United States &amp; Canada</div>
-
 <div class="wrap">
   <div class="bar">
-    <a class="logo" href="#"><b>TechSure</b><span>Care Desk · Est. 1998</span></a>
-    <nav>
-      <a href="#">Collection</a>
-      <a href="#promises">Care+</a>
-      <a href="#journey">Returns</a>
-      <a href="#faq">Enquiries</a>
-    </nav>
+    <a class="logo" href="#"><b>TechSure</b><span data-i18n="brand">Care Desk · Est. 1998</span></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div>
   </div>
 
   <div class="hero">
     <div>
-      <span class="label">Claims &amp; Returns · At your service day and night</span>
-      <h1>Every repair, <em>handled with grace.</em></h1>
-      <p class="lead">Latimer, our voice concierge, will open, track, update or cancel your return claim at any hour, in English or Tiếng Việt.</p>
-      <div class="signature">
-        <div><b>2 min</b><span>to open a claim</span></div>
-        <div><b>24/7</b><span>concierge service</span></div>
-        <div><b>2</b><span>languages spoken</span></div>
-      </div>
+      <span class="label" data-i18n="kicker">Claims &amp; Returns · At your service day and night</span>
+      <h1 data-i18n="h1">Every repair, <em>handled with grace.</em></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <ol class="steps">
+        <li><span data-i18n="s1"></span></li>
+        <li><span data-i18n="s2"></span></li>
+        <li><span data-i18n="s3"></span></li>
+      </ol>
     </div>
 
     <div class="invite">
       <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
       <svg class="hero-latimer" role="img" aria-label="Latimer, a brass pocket voltmeter in a top hat and monocle"><use href="#lat-bright"/></svg>
-      <span class="label">At your service</span>
+      <span class="label" data-i18n="cardLabel">At your service</span>
       <h2>Latimer</h2>
-      <p class="sub">Your TechSure concierge</p>
-      <span class="avail"><i></i>Available now</span>
+      <p class="sub" data-i18n="sub">Your TechSure concierge</p>
+      <span class="avail"><i></i><span data-i18n="avail">Available now</span></span>
 
       <div id="click-to-call">
-        <button class="start" id="callBtn" type="button">Begin a call</button>
+        <button class="start" id="callBtn" type="button" data-i18n="call">Begin a call</button>
         <div class="call-status" id="callStatus" aria-live="polite"></div>
       </div>
 
-      <div class="prepare">
-        <div><span>Order number</span><b>ORD-000000</b></div>
-        <div><span>Postal code on the order</span><b>00000</b></div>
-        <div><span>Product ID, on your packing slip</span><b>P-000</b></div>
-      </div>
     </div>
   </div>
 </div>
 
-<section style="background:var(--parchment)">
-  <div class="wrap">
-    <div class="head">
-      <div class="rule"><i></i></div>
-      <span class="label">Meet your concierge</span>
-      <h2>Small enough for a waistcoat pocket, with a needle for how you feel.</h2>
-      <p>Latimer measures more than volts. Before a word is said, he reads the mood of the call and answers in kind.</p>
-    </div>
-    <div class="moods">
-      <div class="mood">
-        <svg aria-hidden="true"><use href="#lat-bright"/></svg>
-        <h3>In good spirits</h3>
-        <p>Warm, brisk, and allowed one well-placed pun per call.</p>
-        <blockquote>"Positively charged news, if I may say so."</blockquote>
-      </div>
-      <div class="mood">
-        <svg aria-hidden="true"><use href="#lat-empathetic"/></svg>
-        <h3>When things go wrong</h3>
-        <p>The needle settles. No jests, only patience and a remedy.</p>
-        <blockquote>"That's no way to start your week. Let us put it right together."</blockquote>
-      </div>
-      <div class="mood">
-        <svg aria-hidden="true"><use href="#lat-service"/></svg>
-        <h3>When a person is best</h3>
-        <p>A tip of the hat, and our care team takes over with every detail.</p>
-        <blockquote>"Allow me to bring in one of my colleagues."</blockquote>
-      </div>
-    </div>
-    <div class="namesake">
-      <strong>Why "Latimer"?</strong><br>
-      He is named after Latimer Clark, the Victorian engineer whose Clark cell became a standard for measuring voltage. A fitting name for a voltmeter who takes the measure of every call.
-    </div>
-  </div>
-</section>
-
-<section class="salon" id="promises">
-  <div class="wrap">
-    <div class="head">
-      <div class="rule"><i></i></div>
-      <span class="label">The TechSure promises</span>
-      <h2>Two courtesies you will find nowhere else.</h2>
-    </div>
-    <div class="promise">
-      <div>
-        <span class="label">Extended to every customer</span>
-        <h3>Fix-First</h3>
-        <p>Before a claim is opened, Latimer offers a two-minute remedy for common troubles such as Bluetooth pairing, charging or a frozen screen. Resolved, and no return is needed. If not, your claim is opened at once. You may always decline.</p>
-      </div>
-      <div>
-        <span class="label">Reserved for Care+ members</span>
-        <h3>Swap First</h3>
-        <p>Should your product prove faulty, your replacement is dispatched within one business day, before the original is returned. Simply send the faulty item back within fourteen days, in the very same box.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="journey">
-  <div class="wrap">
-    <div class="head">
-      <div class="rule"><i></i></div>
-      <span class="label">The life of a claim</span>
-      <h2>Four stages, one steady needle.</h2>
-      <p>Ask Latimer at any time where yours stands.</p>
-    </div>
-    <div class="stages">
-      <div><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#stage-dial" x="-60" y="-60" width="120" height="120"/><text x="0" y="14" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="700" fill="#6B1E2B">I</text></svg><h3>Claim opened</h3><span class="when">On the call</span><p>Your claim number is read to you at once.</p></div>
-      <div><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#stage-dial" x="-60" y="-60" width="120" height="120"/><text x="0" y="14" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="700" fill="#6B1E2B">II</text></svg><h3>Awaiting Return</h3><span class="when">Within 14 days</span><p>Send the item back and share your tracking number.</p></div>
-      <div><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#stage-dial" x="-60" y="-60" width="120" height="120"/><text x="0" y="14" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="700" fill="#6B1E2B">III</text></svg><h3>Under Review</h3><span class="when">3 to 5 business days</span><p>Our technicians inspect it with care.</p></div>
-      <div><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#stage-dial" x="-60" y="-60" width="120" height="120"/><text x="0" y="14" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="700" fill="#6B1E2B">IV</text></svg><h3>Approved</h3><span class="when">5 to 7 business days</span><p>Your refund arrives, or a replacement within two days.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" style="background:var(--parchment)">
-  <div class="wrap faq">
-    <div>
-      <div class="head">
-        <span class="label">Enquiries</span>
-        <h2>Questions our guests ask Latimer</h2>
-        <p>Latimer can answer each of these, and a great many more, on the call.</p>
-      </div>
-      <div class="hours">
-        <h3>Hours of service</h3>
-        <div><span>Latimer, voice concierge</span><b>Day and night</b></div>
-        <div><span>Care team, Monday to Friday</span><b>8 am – 8 pm ET</b></div>
-        <div><span>Care team, Saturday</span><b>9 am – 5 pm ET</b></div>
-      </div>
-    </div>
-    <div>
-      <details><summary>May I cancel my claim?</summary><p>Certainly, while it is Awaiting Return or Under Review. Once Approved, your refund or replacement is already on its way and the claim can no longer be cancelled.</p></details>
-      <details><summary>Who bears the cost of return shipping?</summary><p>We do, for any damaged or faulty item. For change-of-mind returns, a 7.95 USD shipping fee is deducted from your refund.</p></details>
-      <details><summary>What is Swap First?</summary><p>A privilege of TechSure Care+. For faulty products we send the replacement first, and you return the original within fourteen days.</p></details>
-      <details><summary>I gave the wrong details. May I amend them?</summary><p>Of course. Call Latimer with your claim number to add a note, a tracking number, or a new email or telephone number.</p></details>
-      <details><summary>Where might I find my order number and product ID?</summary><p>On your order confirmation and packing slip. Order numbers begin with ORD, product IDs with P.</p></details>
-      <details><summary>May I speak with a person?</summary><p>At any moment. Simply ask Latimer, and you will be transferred to our care team.</p></details>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
-    <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Warranty</a><a href="#">Accessibility</a></div>
-    <div>© 2026 TechSure Inc. · A fictional company created for a NiCE Cognigy capstone project</div>
+    <div data-i18n="foot">© 2026 TechSure Inc. · A fictional company created for a NiCE Cognigy capstone project</div>
   </div>
 </footer>
 
@@ -436,19 +342,19 @@
   <div class="room-panel">
     <div class="chat">
       <div class="chat-head">
-        <h3 id="roomTitle">Conversation</h3>
-        <div class="legend"><span class="lb">Latimer</span><span class="lu">You</span></div>
+        <h3 id="roomTitle" data-i18n="conv">Conversation</h3>
+        <div class="legend"><span class="lb">Latimer</span><span class="lu" data-i18n="you">You</span></div>
       </div>
       <div class="msgs" id="msgs" aria-live="polite">
-        <p class="empty" id="empty">Latimer will greet you in a moment…</p>
+        <p class="empty" id="empty" data-i18n="empty">Latimer will greet you in a moment…</p>
       </div>
     </div>
     <aside class="side">
       <div class="side-id">
-        <svg aria-hidden="true"><use href="#lat-bright"/></svg>
-        <div><b>Latimer</b><span id="roomStatus">Connecting…</span> · <span class="timer" id="timer">00:00</span></div>
+        <svg aria-hidden="true"><use id="sideFace" href="#lat-bright"/></svg>
+        <div><b>Latimer</b><span id="roomStatus">Connecting…</span> · <span class="timer" id="timer">00:00</span><span class="mood-note" id="moodNote"></span></div>
       </div>
-      <p class="keypad-hint">Press <b>1</b> English · <b>2</b> Tiếng Việt<br>Then key in numbers and finish with <b>#</b></p>
+      <p class="keypad-hint" data-i18n="hint"></p>
       <div class="typed" id="typed" aria-live="polite"></div>
       <div class="keypad" id="keypad">
         <button type="button">1</button><button type="button">2</button><button type="button">3</button>
@@ -457,8 +363,8 @@
         <button type="button">*</button><button type="button">0</button><button type="button">#</button>
       </div>
       <div class="call-actions">
-        <button class="ghost" id="muteBtn" type="button" aria-pressed="false">Mute</button>
-        <button class="ghost end" id="endBtn" type="button">End call</button>
+        <button class="ghost" id="muteBtn" type="button" aria-pressed="false" data-i18n="mute">Mute</button>
+        <button class="ghost end" id="endBtn" type="button" data-i18n="end">End call</button>
       </div>
     </aside>
   </div>
@@ -474,6 +380,75 @@
   const muteBtn = $("muteBtn"), endBtn = $("endBtn");
   let client = null, inCall = false, muted = false, tick = null, startedAt = 0;
   const bubbles = {};
+  const I18N = {
+    en: {
+      title: "TechSure Care Desk · Latimer, at your service",
+      brand: "Care Desk · Est. 1998",
+      kicker: "Claims &amp; Returns · At your service day and night",
+      h1: "Every repair, <em>handled with grace.</em>",
+      lead: "Latimer, our voice concierge, will open, track, update or cancel your return claim at any hour of the day.",
+      s1: "<b>Begin a call</b> and allow your microphone.",
+      s2: "When Latimer asks, press <b>1</b> or say \"English\" for English, or press <b>2</b> or say \"VietNam\" for Vietnamese.",
+      s3: "Talk with Latimer as you would with a person. When he asks for a number, say it or key it in on the keypad, pressing <b>#</b> to send right away.",
+      cardLabel: "At your service", sub: "Your TechSure concierge", avail: "Available now", call: "Begin a call",
+      foot: "© 2026 TechSure Inc. · A fictional company created for a NiCE Cognigy capstone project",
+      conv: "Conversation", you: "You", empty: "Latimer will greet you in a moment…",
+      hint: "Press <b>1</b> English · <b>2</b> Vietnamese<br>For numbers, say them or use the keypad<br>Press <b>#</b> to send right away",
+      mute: "Mute", unmute: "Unmute", end: "End call",
+      connecting: "Connecting…", ringing: "Ringing…", online: "On the line",
+      ended: "Call ended. Thank you for calling TechSure.", failed: "The call could not be connected",
+      mic: "Please allow microphone access to call Latimer", noSdk: "Calling is unavailable, please refresh the page",
+      noRtc: "This browser cannot place calls", noKeys: "Keypad unavailable", oops: "Something went wrong",
+      moodSad: "Let us try that once more", moodHand: "Bringing in a colleague"
+    },
+    vi: {
+      title: "TechSure Care Desk · Latimer luôn sẵn lòng phục vụ",
+      brand: "Bảo hành · Từ 1998",
+      kicker: "Bảo hành &amp; Đổi trả · Phục vụ cả ngày lẫn đêm",
+      h1: "Mỗi lần sửa chữa, <em>đều được chăm chút.</em>",
+      lead: "Latimer, trợ lý giọng nói của TechSure, sẵn sàng giúp quý khách tạo, kiểm tra, cập nhật hoặc hủy yêu cầu bảo hành vào bất cứ giờ nào.",
+      s1: "<b>Bắt đầu cuộc gọi</b> và cho phép trình duyệt dùng micro.",
+      s2: "Khi Latimer hỏi, bấm phím <b>1</b> hoặc nói \"English\" để dùng tiếng Anh, bấm phím <b>2</b> hoặc nói \"VietNam\" để dùng tiếng Việt.",
+      s3: "Trò chuyện với Latimer tự nhiên như với nhân viên tư vấn. Khi được hỏi mã số, quý khách có thể đọc hoặc bấm trên bàn phím, bấm <b>#</b> để gửi ngay.",
+      cardLabel: "Luôn sẵn lòng phục vụ", sub: "Trợ lý bảo hành của TechSure", avail: "Đang trực tuyến", call: "Bắt đầu cuộc gọi",
+      foot: "© 2026 TechSure Inc. · Công ty giả lập dành cho bài capstone NiCE Cognigy",
+      conv: "Cuộc trò chuyện", you: "Quý khách", empty: "Latimer sẽ chào quý khách trong giây lát…",
+      hint: "Bấm <b>1</b> tiếng Anh · <b>2</b> tiếng Việt<br>Khi cần nhập mã số, có thể đọc hoặc bấm phím<br>Bấm <b>#</b> để gửi ngay",
+      mute: "Tắt micro", unmute: "Bật micro", end: "Kết thúc",
+      connecting: "Đang kết nối…", ringing: "Đang đổ chuông…", online: "Đang gọi",
+      ended: "Cuộc gọi đã kết thúc. Cảm ơn quý khách đã gọi TechSure.", failed: "Không thể kết nối cuộc gọi",
+      mic: "Xin quý khách cho phép dùng micro để gọi Latimer", noSdk: "Chưa gọi được, xin quý khách tải lại trang",
+      noRtc: "Trình duyệt này không hỗ trợ cuộc gọi", noKeys: "Bàn phím tạm thời không dùng được", oops: "Đã có lỗi xảy ra",
+      moodSad: "Xin quý khách thử lại ạ", moodHand: "Đang chuyển đến đồng nghiệp"
+    }
+  };
+  let lang = "en";
+  try { lang = localStorage.getItem("ts-lang") || ""; } catch (e) { lang = ""; }
+  if (!I18N[lang]) lang = /^vi/i.test(navigator.language || "") ? "vi" : "en";
+  const T = (k) => I18N[lang][k];
+  const applyLang = (next) => {
+    lang = next;
+    try { localStorage.setItem("ts-lang", lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.title = T("title");
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = T(el.dataset.i18n); });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    document.querySelectorAll(".msg.user .who").forEach((w) => { w.textContent = T("you"); });
+    if (typeof muteBtn !== "undefined") muteBtn.textContent = T(muted ? "unmute" : "mute");
+  };
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  const sideId = document.querySelector(".side-id"), sideFace = $("sideFace"), moodNote = $("moodNote");
+  const SAD = /sorry|apolog|forgive|afraid|pardon|didn't quite|don't match|not responding|xin lỗi|rất tiếc|chưa khớp|chưa nghe|thành thật|chưa phản hồi/i;
+  const HAND = /colleague|connect you|đồng nghiệp|chuyển quý khách/i;
+  const moodOf = (text) => HAND.test(text) ? "service" : SAD.test(text) ? "empathetic" : "bright";
+  const NOTES = { bright: "", empathetic: "moodSad", service: "moodHand" };
+  let lastMood = "bright";
+  const setMood = (mood) => {
+    sideFace.setAttribute("href", "#lat-" + mood);
+    moodNote.textContent = NOTES[mood] ? T(NOTES[mood]) : "";
+    if (mood !== "bright" && mood !== lastMood) { sideId.classList.remove("react"); void sideId.offsetWidth; sideId.classList.add("react"); }
+    lastMood = mood;
+  };
 
   const setStatus = (text, cls) => { statusEl.textContent = text; statusEl.className = "call-status" + (cls ? " " + cls : ""); };
 
@@ -501,13 +476,14 @@
         face.setAttribute("aria-hidden", "true");
         const use = document.createElementNS(ns, "use");
         use.setAttribute("href", "#lat-bright");
+        use.setAttribute("class", "face-use");
         face.appendChild(use);
         row.appendChild(face);
       }
       const col = document.createElement("div");
       const who_ = document.createElement("p");
       who_.className = "who";
-      who_.textContent = isBot ? "Latimer" : "You";
+      who_.textContent = isBot ? "Latimer" : T("you");
       const bubble = document.createElement("div");
       bubble.className = "bubble";
       col.appendChild(who_);
@@ -517,6 +493,13 @@
       if (id) bubbles[id] = row;
     }
     row.querySelector(".bubble").textContent = text;
+    if (isBot) {
+      const mood = moodOf(text);
+      row.classList.remove("bright", "empathetic", "service");
+      row.classList.add(mood);
+      row.querySelector(".face-use").setAttribute("href", "#lat-" + mood);
+      setMood(mood);
+    }
     row.classList.toggle("pending", final === false);
     msgs.scrollTop = msgs.scrollHeight;
   };
@@ -527,7 +510,8 @@
     if (emptyEl) emptyEl.style.display = "";
     typedEl.textContent = "";
     timerEl.textContent = "00:00";
-    roomStatus.textContent = "Connecting…";
+    setMood("bright");
+    roomStatus.textContent = T("connecting");
     room.classList.add("on");
     document.body.style.overflow = "hidden";
   };
@@ -538,7 +522,7 @@
     room.classList.remove("on");
     document.body.style.overflow = "";
     callBtn.disabled = false;
-    muteBtn.textContent = "Mute";
+    muteBtn.textContent = T("mute");
     muteBtn.setAttribute("aria-pressed", "false");
     if (message) setStatus(message, cls);
   };
@@ -550,7 +534,7 @@
       typedEl.textContent = key === "#" ? "" : (typedEl.textContent + key).slice(-12);
       const btn = [...document.querySelectorAll("#keypad button")].find((x) => x.textContent === key);
       if (btn) { btn.classList.add("hit"); setTimeout(() => btn.classList.remove("hit"), 160); }
-    } catch (e) { roomStatus.textContent = "Keypad unavailable"; }
+    } catch (e) { roomStatus.textContent = T("noKeys"); }
   };
 
   document.querySelectorAll("#keypad button").forEach((btn) => btn.addEventListener("click", () => press(btn.textContent)));
@@ -561,35 +545,36 @@
   });
 
   callBtn.addEventListener("click", async () => {
-    if (!window.WebRTCSDK) { setStatus("Calling is unavailable, please refresh the page", "err"); return; }
+    if (!window.WebRTCSDK) { setStatus(T("noSdk"), "err"); return; }
     const support = window.WebRTCSDK.checkWebRTCSupport();
-    if (!support.supported) { setStatus("This browser cannot place calls", "err"); return; }
+    if (!support.supported) { setStatus(T("noRtc"), "err"); return; }
     callBtn.disabled = true;
     setStatus("");
     openRoom();
     try {
       if (client) { try { await client.destroy(); } catch (e) {} }
       client = await window.WebRTCSDK.createWebRTCClient({ endpointUrl: ENDPOINT_URL, realtimeTranscription: true, callClient: "techsure-care-desk" });
-      client.on("ringing", () => { roomStatus.textContent = "Ringing…"; });
-      client.on("answered", () => { inCall = true; roomStatus.textContent = "On the line"; startTimer(); });
-      client.on("muted", () => { muted = true; muteBtn.textContent = "Unmute"; muteBtn.setAttribute("aria-pressed", "true"); });
-      client.on("unmuted", () => { muted = false; muteBtn.textContent = "Mute"; muteBtn.setAttribute("aria-pressed", "false"); });
+      client.on("ringing", () => { roomStatus.textContent = T("ringing"); });
+      client.on("answered", () => { inCall = true; roomStatus.textContent = T("online"); startTimer(); });
+      client.on("muted", () => { muted = true; muteBtn.textContent = T("unmute"); muteBtn.setAttribute("aria-pressed", "true"); });
+      client.on("unmuted", () => { muted = false; muteBtn.textContent = T("mute"); muteBtn.setAttribute("aria-pressed", "false"); });
       client.on("transcriptionUpdate", (u) => addLine(u.originator, u.text, u.id, u.final));
       client.on("transcription", (t) => (t.messages || []).forEach((m) => addLine(t.originator, m.text)));
-      client.on("ended", () => closeRoom("Call ended. Thank you for calling TechSure."));
-      client.on("failed", (s, info) => closeRoom("The call could not be connected" + (info && info.cause ? " (" + info.cause + ")" : ""), "err"));
+      client.on("ended", () => closeRoom(T("ended")));
+      client.on("failed", (s, info) => closeRoom(T("failed") + (info && info.cause ? " (" + info.cause + ")" : ""), "err"));
       client.on("error", (err) => { roomStatus.textContent = err && err.message ? err.message : "Something went wrong"; });
       await client.connectAndCall();
     } catch (e) {
-      closeRoom(e && e.name === "NotAllowedError" ? "Please allow microphone access to call Latimer" : "The call could not be connected", "err");
+      closeRoom(e && e.name === "NotAllowedError" ? T("mic") : T("failed"), "err");
     }
   });
 
   muteBtn.addEventListener("click", async () => { if (!client) return; try { muted ? await client.unmute() : await client.mute(); } catch (e) {} });
   endBtn.addEventListener("click", async () => {
     if (client) { try { await client.endCall(); } catch (e) {} }
-    closeRoom("Call ended. Thank you for calling TechSure.");
+    closeRoom(T("ended"));
   });
+  applyLang(lang);
   window.addEventListener("beforeunload", () => { if (client) client.destroy().catch(() => {}); });
 })();
 </script>
