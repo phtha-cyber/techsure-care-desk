@@ -114,6 +114,15 @@
   .keypad button:active, .keypad button.hit { background:var(--gold-hi); border-color:var(--gold); }
   .form-box { align-self:stretch; display:flex; flex-direction:column; gap:4px; }
   .form-btn { width:100%; }
+  .pin-row { display:flex; gap:6px; }
+  .pin-row[hidden] { display:none; }
+  .pin-row input { flex:1; min-width:0; height:44px; border:1px solid var(--line); background:var(--ivory); padding:0 12px; font:600 20px "Jost",sans-serif; letter-spacing:.3em; text-transform:lowercase; color:var(--wine); }
+  .pin-row input::placeholder { font:400 13px "Jost",sans-serif; letter-spacing:.02em; text-transform:none; color:var(--ink-soft); }
+  .side.pin-open .keypad-hint { display:none; }
+  .pin-row input:focus { outline:2px solid var(--gold); border-color:var(--gold); }
+  .pin-go { background:var(--wine); color:#fff; border-color:var(--wine); }
+  .pin-go:hover { background:var(--wine-deep); border-color:var(--wine-deep); }
+  .form-note.err { color:#9B1C1C; }
   .form-note { margin:0; font-size:12px; color:var(--ink-soft); text-align:center; line-height:1.4; }
   .call-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-self:stretch; margin-top:auto; }
   .ghost { min-height:46px; background:transparent; color:var(--wine); border:1px solid var(--wine); font:500 13px "Jost",sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
@@ -445,8 +454,12 @@
         <button type="button" class="kp-fn" id="backBtn" data-i18n-aria="backAria" aria-label="Delete last digit">⌫</button><button type="button" data-key="0">0</button><button type="button" class="kp-send" id="sendBtn" data-i18n="send">Send</button>
       </div>
       <div class="form-box">
-        <button class="ghost form-btn" id="formBtn" type="button" data-i18n="openForm">Open form</button>
-        <p class="form-note" data-i18n="formNote"></p>
+        <button class="ghost form-btn" id="formBtn" type="button" data-i18n="openForm" aria-expanded="false" aria-controls="pinRow">Open form</button>
+        <form class="pin-row" id="pinRow" hidden>
+          <input id="pinInput" type="text" maxlength="12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-ph="pinPh" placeholder="PIN">
+          <button type="submit" class="entry-btn pin-go" id="pinGo" data-i18n="pinGo">Open</button>
+        </form>
+        <p class="form-note" id="formNote" data-i18n="formNote"></p>
       </div>
       <div class="call-actions">
         <button class="ghost" id="muteBtn" type="button" aria-pressed="false" data-i18n="mute">Mute</button>
@@ -527,7 +540,8 @@
       a5: "At any moment. Simply ask Latimer, and you will be transferred to our care team.",
       clear: "Clear", backAria: "Delete last digit", entryPh: "Digits appear here",
       entryNote: "Press Send when you are done", send: "Send", keyed: "Keyed in",
-      openForm: "Open form", formNote: "For long details such as an email or tracking number, ask Latimer for a PIN, then type it here."
+      openForm: "Open form", formNote: "For long details such as an email or tracking number, ask Latimer for a PIN, then type it here.",
+      pinPh: "PIN from Latimer", pinGo: "Open", pinChecking: "Checking…", pinBad: "That PIN didn't work. Check it, or ask Latimer for a new one (each PIN lasts 5 minutes).", pinDown: "The form is unavailable right now. You can give the details to Latimer by voice.", pinOpened: "The form is open in a new window."
     },
     vi: {
       title: "TechSure Care Desk · Latimer luôn sẵn lòng phục vụ",
@@ -589,7 +603,8 @@
       a5: "Bất cứ lúc nào. Quý khách chỉ cần nói với Latimer, cuộc gọi sẽ được chuyển đến đội chăm sóc khách hàng.",
       clear: "Xóa", backAria: "Xóa số cuối", entryPh: "Số bạn bấm",
       entryNote: "Bấm Gửi khi nhập xong", send: "Gửi", keyed: "Bấm phím",
-      openForm: "Mở biểu mẫu", formNote: "Với thông tin dài như email hay mã vận đơn, quý khách xin Latimer mã PIN rồi bấm vào đây để nhập."
+      openForm: "Mở biểu mẫu", formNote: "Với thông tin dài như email hay mã vận đơn, quý khách xin Latimer mã PIN rồi nhập vào đây.",
+      pinPh: "Mã PIN Latimer đọc", pinGo: "Mở", pinChecking: "Đang kiểm tra…", pinBad: "Mã PIN chưa đúng. Quý khách kiểm tra lại, hoặc xin Latimer mã mới (mỗi mã dùng được 5 phút).", pinDown: "Biểu mẫu tạm thời chưa mở được. Quý khách có thể đọc thông tin cho Latimer.", pinOpened: "Biểu mẫu đã mở ở cửa sổ mới."
     }
   };
   let lang = "en";
@@ -603,6 +618,7 @@
     document.title = T("title");
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = T(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", T(el.dataset.i18nAria)); });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.setAttribute("placeholder", T(el.dataset.i18nPh)); });
     const typedBox = document.getElementById("typed");
     if (typedBox) typedBox.dataset.ph = T("entryPh");
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
@@ -745,6 +761,7 @@
   document.querySelectorAll("#keypad button[data-key]").forEach((btn) => btn.addEventListener("click", () => press(btn.dataset.key)));
   document.addEventListener("keydown", (e) => {
     if (!inCall) return;
+    if (e.target && e.target.closest && e.target.closest("input, textarea")) return;
     if (/^[0-9]$/.test(e.key)) press(e.key);
     if (e.key === "#") { e.preventDefault(); flush(); }
     if (e.key === "Backspace" && entry) { e.preventDefault(); backBtn.click(); }
@@ -777,8 +794,40 @@
     }
   });
 
-  $("formBtn").addEventListener("click", () => {
-    window.open("https://cognigy-static-jp1.nicecxone.com/", "techsureForm", "width=480,height=760");
+  const formBtn = $("formBtn"), pinRow = $("pinRow"), pinInput = $("pinInput"), formNote = $("formNote");
+  const setNote = (key, isErr) => { formNote.textContent = T(key); formNote.classList.toggle("err", !!isErr); };
+  formBtn.addEventListener("click", () => {
+    const open = pinRow.hidden;
+    pinRow.hidden = !open;
+    pinRow.closest(".side").classList.toggle("pin-open", open);
+    formBtn.setAttribute("aria-expanded", String(open));
+    if (open) { pinInput.value = ""; setNote("formNote"); pinInput.focus(); }
+  });
+  pinInput.addEventListener("input", () => {
+    const clean = pinInput.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (clean !== pinInput.value) pinInput.value = clean;
+  });
+  pinRow.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const pin = pinInput.value.trim();
+    if (pin.length < 4) { setNote("pinBad", true); pinInput.focus(); return; }
+    const win = window.open("about:blank", "techsureForm", "width=480,height=760");
+    setNote("pinChecking");
+    try {
+      const r = await fetch("https://cognigy-apps-jp1.nicecxone.com/api/v1.0/pin/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin }) });
+      if (r.status === 401) { if (win) win.close(); setNote("pinBad", true); pinInput.focus(); return; }
+      if (!r.ok) throw new Error("down");
+      const { appSessionToken } = await r.json();
+      const url = "https://cognigy-static-jp1.nicecxone.com/?token=" + encodeURIComponent(appSessionToken);
+      if (win) win.location.href = url; else window.open(url, "techsureForm");
+      setNote("pinOpened");
+      pinRow.hidden = true;
+      pinRow.closest(".side").classList.remove("pin-open");
+      formBtn.setAttribute("aria-expanded", "false");
+    } catch (e) {
+      if (win) win.close();
+      setNote("pinDown", true);
+    }
   });
   muteBtn.addEventListener("click", async () => { if (!client) return; try { muted ? await client.unmute() : await client.mute(); } catch (e) {} });
   endBtn.addEventListener("click", async () => {
