@@ -658,8 +658,15 @@
     }, 1000);
   };
 
+  let callLangSet = false;
+  const VI_CHARS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
   const addLine = (who, text, id, final, keyed) => {
     if (!text) return;
+    if (who === "bot" && !callLangSet && final !== false && !/press 1|bấm phím 1/i.test(text)) {
+      callLangSet = true;
+      const spoken = VI_CHARS.test(text) ? "vi" : "en";
+      if (spoken !== lang) applyLang(spoken);
+    }
     if (emptyEl) emptyEl.style.display = "none";
     const isBot = who === "bot";
     let row = id && bubbles[id];
@@ -787,7 +794,7 @@
       if (client) { try { await client.destroy(); } catch (e) {} }
       client = await window.WebRTCSDK.createWebRTCClient({ endpointUrl: ENDPOINT_URL, realtimeTranscription: true, callClient: "techsure-care-desk" });
       client.on("ringing", () => { roomStatus.textContent = T("ringing"); });
-      client.on("answered", () => { inCall = true; roomStatus.textContent = T("online"); startTimer(); });
+      client.on("answered", () => { inCall = true; callLangSet = false; roomStatus.textContent = T("online"); startTimer(); });
       client.on("muted", () => { muted = true; muteBtn.textContent = T("unmute"); muteBtn.setAttribute("aria-pressed", "true"); });
       client.on("unmuted", () => { muted = false; muteBtn.textContent = T("mute"); muteBtn.setAttribute("aria-pressed", "false"); });
       client.on("transcriptionUpdate", (u) => addLine(u.originator, u.text, u.id, u.final));
