@@ -796,7 +796,7 @@
     openRoom();
     try {
       if (client) { try { await client.destroy(); } catch (e) {} }
-      client = await window.WebRTCSDK.createWebRTCClient({ endpointUrl: ENDPOINT_URL, realtimeTranscription: true, callClient: "techsure-care-desk" });
+      client = await window.WebRTCSDK.createWebRTCClient({ endpointUrl: ENDPOINT_URL, realtimeTranscription: true, callClient: "techsure-care-desk-" + lang });
       client.on("ringing", () => { roomStatus.textContent = T("ringing"); });
       client.on("answered", () => { inCall = true; callLangSet = false; roomStatus.textContent = T("online"); startTimer(); });
       client.on("muted", () => { muted = true; muteBtn.textContent = T("unmute"); muteBtn.setAttribute("aria-pressed", "true"); });
