@@ -541,7 +541,7 @@
       clear: "Clear", backAria: "Delete last digit", entryPh: "Digits appear here",
       entryNote: "Press Send when you are done", send: "Send", keyed: "Keyed in",
       openForm: "Open form", formNote: "For long details such as an email or tracking number, ask Latimer for a PIN, then type it here.",
-      pinPh: "PIN from Latimer", pinGo: "Open", pinChecking: "Checking…", pinBad: "That PIN didn't work. Check it, or ask Latimer for a new one (each PIN lasts 5 minutes).", pinDown: "The form is unavailable right now. You can give the details to Latimer by voice.", pinOpened: "The form is open in a new window.", pinReady: "PIN filled in. Press Open to show the form."
+      pinPh: "PIN from Latimer", pinGo: "Open", pinChecking: "Checking…", pinBad: "That PIN didn't work. Check it, or ask Latimer for a new one (each PIN lasts 5 minutes).", pinDown: "The form is unavailable right now. You can give the details to Latimer by voice.", pinOpened: "The form is open in a new window.", pinReady: "PIN filled in. Press Open to show the form.", pinHelp: "Type the PIN Latimer read out, then press Open."
     },
     vi: {
       title: "TechSure Care Desk · Latimer luôn sẵn lòng phục vụ",
@@ -604,7 +604,7 @@
       clear: "Xóa", backAria: "Xóa số cuối", entryPh: "Số bạn bấm",
       entryNote: "Bấm Gửi khi nhập xong", send: "Gửi", keyed: "Bấm phím",
       openForm: "Mở biểu mẫu", formNote: "Với thông tin dài như email hay mã vận đơn, quý khách xin Latimer mã PIN rồi nhập vào đây.",
-      pinPh: "Mã PIN Latimer đọc", pinGo: "Mở", pinChecking: "Đang kiểm tra…", pinBad: "Mã PIN chưa đúng. Quý khách kiểm tra lại, hoặc xin Latimer mã mới (mỗi mã dùng được 5 phút).", pinDown: "Biểu mẫu tạm thời chưa mở được. Quý khách có thể đọc thông tin cho Latimer.", pinOpened: "Biểu mẫu đã mở ở cửa sổ mới.", pinReady: "Đã điền sẵn mã PIN. Quý khách bấm Mở để hiện biểu mẫu."
+      pinPh: "Mã PIN Latimer đọc", pinGo: "Mở", pinChecking: "Đang kiểm tra…", pinBad: "Mã PIN chưa đúng. Quý khách kiểm tra lại, hoặc xin Latimer mã mới (mỗi mã dùng được 5 phút).", pinDown: "Biểu mẫu tạm thời chưa mở được. Quý khách có thể đọc thông tin cho Latimer.", pinOpened: "Biểu mẫu đã mở ở cửa sổ mới.", pinReady: "Đã điền sẵn mã PIN. Quý khách bấm Mở để hiện biểu mẫu.", pinHelp: "Quý khách nhập mã PIN Latimer vừa đọc, rồi bấm Mở."
     }
   };
   let lang = "en";
@@ -815,11 +815,12 @@
   const formBtn = $("formBtn"), pinRow = $("pinRow"), pinInput = $("pinInput"), formNote = $("formNote");
   const setNote = (key, isErr) => { formNote.textContent = T(key); formNote.classList.toggle("err", !!isErr); };
   formBtn.addEventListener("click", () => {
-    const open = pinRow.hidden;
-    pinRow.hidden = !open;
-    pinRow.closest(".side").classList.toggle("pin-open", open);
-    formBtn.setAttribute("aria-expanded", String(open));
-    if (open) { pinInput.value = ""; setNote("formNote"); pinInput.focus(); }
+    const wasHidden = pinRow.hidden;
+    pinRow.hidden = false;
+    pinRow.closest(".side").classList.add("pin-open");
+    formBtn.setAttribute("aria-expanded", "true");
+    if (wasHidden) setNote("pinHelp");
+    pinInput.focus();
   });
   const offerPin = (pin) => {
     pinRow.hidden = false;
